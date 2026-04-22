@@ -74,35 +74,36 @@
                     <div class="code-content">
                         <form class="json-form">
                             <p class="code-line"><span class="syntax-bracket">{</span></p>
+
                             <div class="json-object">
                                 <div class="form-group-code">
                                     <label class="json-key">"fullName":</label>
-                                    <input type="text" class="json-value" value='"Nama Lengkap"' >
+                                    <input type="text" id="input-name" class="json-value" value='"Nama Lengkap"' >
                                 </div>
                                 
                                 <div class="form-group-code">
                                     <label class="json-key">"studentId":</label>
-                                    <input type="text" class="json-value" value='"20240000001"'>
+                                    <input type="text" id="input-id" class="json-value" value='"20240000001"'>
                                 </div>
                                 
                                 <div class="form-group-code">
                                     <label class="json-key">"email":</label>
-                                    <input type="email" class="json-value" value='"nama@umy.ac.id"' >
+                                    <input type="email" id="input-email" class="json-value" value='"nama@umy.ac.id"' >
                                 </div>
                                 
                                 <div class="form-group-code">
                                     <label class="json-key">"major":</label>
-                                    <input type="text" class="json-value" value='"Teknologi Informasi"' >
+                                    <input type="text" id="input-major" class="json-value" value='"Teknologi Informasi"' >
                                 </div>
                                 
                                 <div class="form-group-code">
                                     <label class="json-key">"university":</label>
-                                    <input type="text" class="json-value" value='"Universitas Muhammadiyah Yogyakarta"' >
+                                    <input type="text" id="input-university" class="json-value" value='"Universitas Muhammadiyah Yogyakarta"' >
                                 </div>
                                 
                                 <div class="form-group-code">
                                     <label class="json-key">"location":</label>
-                                    <input type="text" class="json-value" value='"Yogyakarta, Indonesia"' >
+                                    <input type="text" id="input-location" class="json-value" value='"Yogyakarta, Indonesia"' >
                                 </div>
                                 
                                 <p class="code-line"><span class="json-key">"gender":</span> <span class="syntax-bracket">{</span></p>
@@ -148,6 +149,14 @@
                                 <p class="code-line"><span class="syntax-bracket">]</span></p>
                             </div>
                             <p class="code-line"><span class="syntax-bracket">}</span></p>
+                            <div class="form-group-code" style="margin-top: 1.5rem;">
+                                <button type="button" id="submitBtn" onclick="submitBiodata()" 
+                                    style="background: #00d4a8; color: #0d1117; border: none; padding: 10px 24px; 
+                                        border-radius: 6px; font-family: monospace; font-size: 14px; 
+                                        font-weight: bold; cursor: pointer; letter-spacing: 1px;">
+                                    submit
+                                </button>
+                            </div>
                         </form>
                     </div>
                 </div>
@@ -184,5 +193,20 @@
         <div class="line"></div>
         <div class="line"></div>
     </div>
+
+    <script>
+    function submitBiodata() {
+        const fullName = document.querySelector('input[type="text"].json-value').value.replace(/"/g, '');
+        const studentId = document.querySelectorAll('input[type="text"].json-value')[1].value.replace(/"/g, '');
+        const major = document.querySelectorAll('input[type="text"].json-value')[3].value.replace(/"/g, '');
+        const gender = document.querySelector('input[name="gender"]:checked').value;
+        const skills = [...document.querySelectorAll('input[name="skills"]:checked')].map(cb => cb.value);
+
+        const biodata = { fullName, studentId, major, gender, skills };
+        localStorage.setItem('portfolioBiodata', JSON.stringify(biodata));
+
+        window.location.href = 'index.html';
+    }
+    </script>
 </body>
 </html>

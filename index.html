@@ -16,8 +16,8 @@
                 <span class="bracket">/&gt;</span>
             </div>
             <ul class="nav-menu">
-                <li><a href="index.html"><span class="nav-number"> Home</a></li>
-                <li><a href="biodata.html" class="active"><span class="nav-number"> Biodata</a></li>
+                <li><a href="index.html"class="active"><span class="nav-number"> Home</a></li>
+                <li><a href="biodata.html"><span class="nav-number"> Biodata</a></li>
                 <li><a href="about.html"><span class="nav-number">About</a></li>
                 <li><a href="hobi.html"><span class="nav-number">Hobbies</a></li>
             </ul>
@@ -34,15 +34,19 @@
                         <span class="btn-minimize"></span>
                         <span class="btn-maximize"></span>
                     </div>
-                    <div class="terminal-title">portfolio.js</div>
+                    <div class="terminal-title">MyBiodata.js</div>
                 </div>
                 <div class="terminal-body">
-                    <p class="terminal-line"><span class="prompt">$</span> <span class="command">whoami</span></p>
-                    <p class="terminal-output typing-effect">Hi, I'm <span class="highlight">Your Name</span></p>
-                    <p class="terminal-line"><span class="prompt">$</span> <span class="command">cat role.txt</span></p>
-                    <p class="terminal-output typing-effect delay-1">Full Stack Developer</p>
-                    <p class="terminal-line"><span class="prompt">$</span> <span class="command">echo $PASSION</span></p>
-                    <p class="terminal-output typing-effect delay-2">Building amazing web applications </p>
+                    <p class="terminal-line"><span class="prompt">$</span> <span class="command">My Name</span></p>
+                    <p class="terminal-output">Hi, I'm <span class="highlight" id="t-name">Your Name</span></p>
+                    <p class="terminal-line"><span class="prompt">$</span> <span class="command">Studying in</span></p>
+                    <p class="terminal-output" id="t-major">Full Stack Developer</p>
+                    <p class="terminal-line"><span class="prompt">$</span> <span class="command">Student Number</span></p>
+                    <p class="terminal-output" id="t-id">20240000001</p>
+                    <p class="terminal-line"><span class="prompt">$</span> <span class="command">My Gender</span></p>
+                    <p class="terminal-output" id="t-gender">-</p>
+                    <p class="terminal-line"><span class="prompt">$</span> <span class="command">My Skills</span></p>
+                    <p class="terminal-output" id="t-skills">HTML5 CSS3 JavaScript</p>
                     <p class="terminal-line"><span class="prompt">$</span> <span class="command cursor-blink">_</span></p>
                 </div>
             </div>
@@ -137,5 +141,16 @@
         <div class="line"></div>
         <div class="line"></div>
     </div>
+
+    <script>
+    const data = JSON.parse(localStorage.getItem('portfolioBiodata') || '{}');
+    if (data.fullName) {
+        document.getElementById('t-name').textContent = data.fullName;
+        document.getElementById('t-major').textContent = data.major || 'Full Stack Developer';
+        document.getElementById('t-id').textContent = data.studentId || '-';
+        document.getElementById('t-gender').textContent = data.gender || '-';
+        document.getElementById('t-skills').textContent = (data.skills || []).join('  ');
+    }
+    </script>
 </body>
 </html>
